@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="700" viewBox="0 0 1440 700" font-family="Helvetica, Arial, sans-serif">
+<rect width="1440" height="700" fill="#ffffff"/>
+<text x="100" y="52" font-size="27" font-weight="bold" fill="#1a1a2e">ROI ALFASSI — Career Timeline</text>
+<text x="100" y="78" font-size="15" fill="#6b7280" font-style="italic">Military · Education · Teaching · Industry — 2013 to present</text>
+<rect x="1244.4" y="40" width="15" height="15" rx="4" fill="#d97742"/>
+<text x="1265.4" y="52.5" font-size="14" fill="#1a1a2e">Industry</text>
+<rect x="1144.8000000000002" y="40" width="15" height="15" rx="4" fill="#2f9e8f"/>
+<text x="1165.8000000000002" y="52.5" font-size="14" fill="#1a1a2e">Teaching</text>
+<rect x="1037.0000000000002" y="40" width="15" height="15" rx="4" fill="#16537e"/>
+<text x="1058.0000000000002" y="52.5" font-size="14" fill="#1a1a2e">Education</text>
+<rect x="937.4000000000002" y="40" width="15" height="15" rx="4" fill="#8b95a5"/>
+<text x="958.4000000000002" y="52.5" font-size="14" fill="#1a1a2e">Military</text>
+<line x1="100.0" y1="108" x2="100.0" y2="606" stroke="#e3e6ec" stroke-width="1"/>
+<text x="100.0" y="630" font-size="13.5" fill="#6b7280" text-anchor="middle">2013</text>
+<line x1="192.0" y1="108" x2="192.0" y2="606" stroke="#e3e6ec" stroke-width="1"/>
+<text x="192.0" y="630" font-size="13.5" fill="#6b7280" text-anchor="middle">2014</text>
+<line x1="284.0" y1="108" x2="284.0" y2="606" stroke="#e3e6ec" stroke-width="1"/>
+<text x="284.0" y="630" font-size="13.5" fill="#6b7280" text-anchor="middle">2015</text>
+<line x1="376.0" y1="108" x2="376.0" y2="606" stroke="#e3e6ec" stroke-width="1"/>
+<text x="376.0" y="630" font-size="13.5" fill="#6b7280" text-anchor="middle">2016</text>
+<line x1="468.0" y1="108" x2="468.0" y2="606" stroke="#e3e6ec" stroke-width="1"/>
+<text x="468.0" y="630" font-size="13.5" fill="#6b7280" text-anchor="middle">2017</text>
+<line x1="560.0" y1="108" x2="560.0" y2="606" stroke="#e3e6ec" stroke-width="1"/>
+<text x="560.0" y="630" font-size="13.5" fill="#6b7280" text-anchor="middle">2018</text>
+<line x1="652.0" y1="108" x2="652.0" y2="606" stroke="#e3e6ec" stroke-width="1"/>
+<text x="652.0" y="630" font-size="13.5" fill="#6b7280" text-anchor="middle">2019</text>
+<line x1="744.0" y1="108" x2="744.0" y2="606" stroke="#e3e6ec" stroke-width="1"/>
+<text x="744.0" y="630" font-size="13.5" fill="#6b7280" text-anchor="middle">2020</text>
+<line x1="836.0" y1="108" x2="836.0" y2="606" stroke="#e3e6ec" stroke-width="1"/>
+<text x="836.0" y="630" font-size="13.5" fill="#6b7280" text-anchor="middle">2021</text>
+<line x1="928.0" y1="108" x2="928.0" y2="606" stroke="#e3e6ec" stroke-width="1"/>
+<text x="928.0" y="630" font-size="13.5" fill="#6b7280" text-anchor="middle">2022</text>
+<line x1="1020.0" y1="108" x2="1020.0" y2="606" stroke="#e3e6ec" stroke-width="1"/>
+<text x="1020.0" y="630" font-size="13.5" fill="#6b7280" text-anchor="middle">2023</text>
+<line x1="1112.0" y1="108" x2="1112.0" y2="606" stroke="#e3e6ec" stroke-width="1"/>
+<text x="1112.0" y="630" font-size="13.5" fill="#6b7280" text-anchor="middle">2024</text>
+<line x1="1204.0" y1="108" x2="1204.0" y2="606" stroke="#e3e6ec" stroke-width="1"/>
+<text x="1204.0" y="630" font-size="13.5" fill="#6b7280" text-anchor="middle">2025</text>
+<line x1="1296.0" y1="108" x2="1296.0" y2="606" stroke="#e3e6ec" stroke-width="1"/>
+<text x="1296.0" y="630" font-size="13.5" fill="#6b7280" text-anchor="middle">2026</text>
+<line x1="86" y1="606" x2="1364.6" y2="606" stroke="#16537e" stroke-width="2"/>
+<rect x="100.0" y="128" width="276.0" height="36" rx="9" fill="#8b95a5"/>
+<text x="114.0" y="150.5" font-size="14.5" font-weight="bold" fill="#ffffff">IDF Air Force — RF Technician</text>
+<rect x="376.0" y="188" width="276.0" height="36" rx="9" fill="#16537e"/>
+<text x="390.0" y="210.5" font-size="14.5" font-weight="bold" fill="#ffffff">B.Sc. Information Systems</text>
+<rect x="560.0" y="248" width="276.0" height="36" rx="9" fill="#2f9e8f"/>
+<text x="574.0" y="270.5" font-size="14.5" font-weight="bold" fill="#ffffff">Atid College — Lecturer</text>
+<rect x="744.0" y="308" width="184.0" height="36" rx="9" fill="#d97742"/>
+<text x="942.0" y="330.5" font-size="14.5" font-weight="bold" fill="#1a1a2e">Rafael — Automation Developer</text>
+<rect x="744.0" y="368" width="460.0" height="36" rx="9" fill="#16537e"/>
+<text x="758.0" y="390.5" font-size="14.5" font-weight="bold" fill="#ffffff">M.Sc. Information Systems · U. Haifa</text>
+<line x1="928.0" y1="446.0" x2="1112.0" y2="446.0" stroke="#2f9e8f" stroke-width="2.5" stroke-dasharray="3,6" opacity="0.75"/>
+<rect x="744.0" y="428" width="184.0" height="36" rx="9" fill="#2f9e8f"/>
+<rect x="1112.0" y="428" width="92.0" height="36" rx="9" fill="#2f9e8f"/>
+<text x="722.0" y="450.5" font-size="14.5" font-weight="bold" fill="#1a1a2e" text-anchor="end">U. Haifa — Teaching &amp; Research Assistant</text>
+<rect x="928.0" y="488" width="92.0" height="36" rx="9" fill="#d97742"/>
+<text x="1034.0" y="510.5" font-size="14.5" font-weight="bold" fill="#1a1a2e">Webiks — Data Engineer (NLP)</text>
+<path d="M 1204.0 548 L 1342.0 548 L 1358.0 566.0 L 1342.0 584 L 1204.0 584 Q 1195.0 584 1195.0 575 L 1195.0 557 Q 1195.0 548 1204.0 548 Z" fill="#d97742"/>
+<text x="1182.0" y="570.5" font-size="14.5" font-weight="bold" fill="#1a1a2e" text-anchor="end">AIO Systems — AI Engineer</text>
+<text x="1218.0" y="570.5" font-size="13.5" font-weight="bold" fill="#ffffff">2025 → Present</text>
+<path d="M 1204.0 375.0 L 1212.0 386.0 L 1204.0 397.0 L 1196.0 386.0 Z" fill="#f0a52e" stroke="#ffffff" stroke-width="2"/>
+<text x="1206.0" y="421.0" font-size="12.5" fill="#6b7280" font-style="italic" text-anchor="middle">Research Excellence Award · thesis 95</text>
+</svg>
