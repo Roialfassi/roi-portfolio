@@ -1,4 +1,4 @@
-# Roi Alfassi - AI Engineer Portfolio
+# Roi Alfassi - AI Engineer Portfolio - 
 
 A professional portfolio website showcasing AI/ML projects, published applications, and research. Built with vanilla HTML/CSS/JavaScript for maximum simplicity and customization.
 
