@@ -80,18 +80,32 @@ function populateFeaturedWork() {
     const platformIcons = {
         'Android': `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.341c-.5 0-.904-.404-.904-.904s.404-.904.904-.904.904.404.904.904-.404.904-.904.904m-11.046 0c-.5 0-.904-.404-.904-.904s.404-.904.904-.904.904.404.904.904-.404.904-.904.904m11.4-6.057l1.96-3.394c.108-.188.044-.428-.144-.536-.188-.108-.428-.043-.536.144l-1.986 3.439C15.584 8.27 13.863 7.87 12 7.87c-1.863 0-3.584.4-5.17 1.067L4.844 5.498c-.108-.187-.348-.252-.536-.144-.188.108-.252.348-.144.536l1.96 3.394C2.69 11.081.344 14.543.344 18.5h23.312c0-3.957-2.346-7.419-5.779-9.216z"/></svg>`,
         'Android TV': `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></svg>`,
-        'Windows': `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>`
+        'Windows': `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>`,
+        'Web App': `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+        'CLI Tool': `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>`
     };
+
+    // Larger glyphs for the card icon tile (projects without a logo image)
+    const glyphIcons = {
+        chart: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>`,
+        health: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`,
+        wallet: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg>`
+    };
+
+    const githubIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>`;
+    const externalIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
 
     featuredWork.forEach((item, index) => {
         const card = document.createElement('article');
-        card.className = item.type === 'app' ? 'app-card' : 'project-card';
+        card.className = 'app-card';
         card.style.animationDelay = `${index * 0.08}s`;
 
-        if (item.type === 'app') {
-            // App card - use icon/logo, no preview image
-            const isPlayStore = /play\.google\.com/i.test(item.downloadFile || '');
-            const isExternal = /^https?:\/\//i.test(item.downloadFile || '');
+        // Primary action: apps download/install, projects open the live demo
+        // (or the repo when there is no demo).
+        let primaryAction = '';
+        if (item.type === 'app' && item.downloadFile) {
+            const isPlayStore = /play\.google\.com/i.test(item.downloadFile);
+            const isExternal = /^https?:\/\//i.test(item.downloadFile);
             const downloadAttrs = isExternal
                 ? `href="${item.downloadFile}" target="_blank" rel="noopener noreferrer"`
                 : `href="${item.downloadFile}" download`;
@@ -99,79 +113,65 @@ function populateFeaturedWork() {
                 ? `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.39 12l2.308-2.491zM5.864 2.658L16.802 8.99l-2.303 2.303-8.635-8.635z"/></svg>`
                 : `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`;
             const downloadLabel = isPlayStore ? 'Get on Google Play' : 'Download';
-
-            card.innerHTML = `
-                <div class="app-body">
-                    <div class="app-header">
-                        <div class="app-icon">
-                            ${item.icon ? `<img src="${item.icon}" alt="${item.title}" onerror="this.style.display='none'" />` : ''}
-                            <div class="app-icon-fallback">${platformIcons[item.platform] || ''}</div>
-                        </div>
-                        <div class="app-platform">
-                            ${platformIcons[item.platform] || ''}
-                            <span>${item.platform}</span>
-                        </div>
-                    </div>
-                    <div class="app-content">
-                        <h3 class="app-title">${item.title}</h3>
-                        <p class="app-description">${item.description}</p>
-                        <div class="app-features">
-                            ${item.tags.map(tag => `<span class="feature">${tag}</span>`).join('')}
-                        </div>
-                    </div>
-                    <div class="app-actions">
-                        <a ${downloadAttrs} class="btn btn-download">
-                            ${downloadIcon}
-                            <span>${downloadLabel}</span>
-                        </a>
-                        ${item.releaseUrl ? `
-                            <a href="${item.releaseUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-release" title="View Release">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4-6.3-4.6L5.7 21.4 8 14 2 9.4h7.6z"/></svg>
-                                <span>Release</span>
-                            </a>
-                        ` : ''}
-                        ${item.githubUrl ? `
-                            <a href="${item.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-github">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-                                <span>Source</span>
-                            </a>
-                        ` : ''}
-                    </div>
-                </div>
+            primaryAction = `
+                <a ${downloadAttrs} class="btn btn-download">
+                    ${downloadIcon}
+                    <span>${downloadLabel}</span>
+                </a>
             `;
-        } else {
-            // Project card with screenshot
-            const imageHtml = item.image
-                ? `<img src="${item.image}" alt="${item.title}" loading="lazy" />`
-                : `<div class="project-placeholder"><svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>`;
-
-            card.innerHTML = `
-                <div class="project-image">
-                    ${imageHtml}
-                    <div class="project-overlay">
-                        <div class="project-links">
-                            ${item.liveUrl ? `
-                                <a href="${item.liveUrl}" target="_blank" rel="noopener noreferrer" class="project-link" title="Live Demo">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                                </a>
-                            ` : ''}
-                            ${item.githubUrl ? `
-                                <a href="${item.githubUrl}" target="_blank" rel="noopener noreferrer" class="project-link" title="View Code">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-                                </a>
-                            ` : ''}
-                        </div>
-                    </div>
-                </div>
-                <div class="project-content">
-                    <h3 class="project-title">${item.title}</h3>
-                    <p class="project-description">${item.description}</p>
-                    <div class="project-tags">
-                        ${item.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
-                    </div>
-                </div>
+        } else if (item.liveUrl) {
+            primaryAction = `
+                <a href="${item.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-download">
+                    ${externalIcon}
+                    <span>Live Demo</span>
+                </a>
+            `;
+        } else if (item.githubUrl) {
+            primaryAction = `
+                <a href="${item.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-download">
+                    ${githubIcon}
+                    <span>View Source</span>
+                </a>
             `;
         }
+        const githubIsPrimary = item.type !== 'app' && !item.liveUrl && item.githubUrl;
+
+        card.innerHTML = `
+            <div class="app-body">
+                <div class="app-header">
+                    <div class="app-icon">
+                        ${item.icon ? `<img src="${item.icon}" alt="${item.title}" style="${item.iconZoom ? `transform: scale(${item.iconZoom}); transform-origin: ${item.iconFocus || '50% 50%'};` : ''}" onerror="this.style.display='none'" />` : ''}
+                        <div class="app-icon-fallback">${glyphIcons[item.glyph] || platformIcons[item.platform] || ''}</div>
+                    </div>
+                    <div class="app-platform">
+                        ${platformIcons[item.platform] || ''}
+                        <span>${item.platform}</span>
+                    </div>
+                </div>
+                <div class="app-content">
+                    <h3 class="app-title">${item.title}</h3>
+                    <p class="app-description">${item.description}</p>
+                    <div class="app-features">
+                        ${item.tags.map(tag => `<span class="feature">${tag}</span>`).join('')}
+                    </div>
+                </div>
+                <div class="app-actions">
+                    ${primaryAction}
+                    ${item.releaseUrl ? `
+                        <a href="${item.releaseUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-release" title="View Release">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4-6.3-4.6L5.7 21.4 8 14 2 9.4h7.6z"/></svg>
+                            <span>Release</span>
+                        </a>
+                    ` : ''}
+                    ${item.githubUrl && !githubIsPrimary ? `
+                        <a href="${item.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-github">
+                            ${githubIcon}
+                            <span>Source</span>
+                        </a>
+                    ` : ''}
+                </div>
+            </div>
+        `;
         container.appendChild(card);
     });
 }
