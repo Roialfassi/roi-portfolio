@@ -11,9 +11,9 @@ const portfolioData = {
     // ==========================================
     personal: {
         name: "Roi Alfassi",
-        title: "AI Engineer",
+        title: "Production AI & GenAI Engineer · AI & Data Architecture",
         tagline: "Shipping Production GenAI Systems",
-        description: "Production AI/GenAI Engineer building tool-calling assistants, RAG pipelines, and predictive ML in Python. I own the AI and data architecture at AIO Systems, shipping production-grade solutions across a platform spanning 110,500+ IoT deployments. M.Sc. in Information Systems with three first-author publications and a University of Haifa Research Excellence Award.",
+        description: "I architect and ship production GenAI assistants, verification-first agent pipelines, and large-scale data & ML systems in Python. At AIO Systems, I lead client technical discovery and own the AI and data architecture end-to-end across a global telecom IoT platform.",
         email: "roialfassi@gmail.com",
         github: "https://github.com/Roialfassi",
         linkedin: "https://www.linkedin.com/in/roi-alfassi/",
@@ -57,8 +57,8 @@ const portfolioData = {
     // ==========================================
     about: {
         paragraphs: [
-            "I'm an AI Engineer at AIO Systems, where I own the AI and data architecture end-to-end. I re-architected the production AI chat assistant on the OpenAI Responses API with tool-calling, MCP, and RAG over multi-source company data, and shipped page-level AI assistants across a CMS serving 110,500+ IoT deployments for global telecom operators.",
-            "I also own the company data warehouse and ETL pipelines (~1B rows across 10+ sources) and deployed an XGBoost forecasting model running in production. I hold an M.Sc. in Information Systems from the University of Haifa (GPA 90, Thesis 95) with three first-author publications — including the International Journal of Human–Computer Interaction (Taylor & Francis) — and am the sole recipient of the University of Haifa Research Excellence Award, 2025."
+            "My engineering trajectory spans mission-critical test automation at Rafael Advanced Defense Systems, building cloud NLP infrastructure and annotation platforms for Israel's National NLP Program (NNLP-IL) at Webiks, and today owning AI and data architecture at AIO Systems. Working directly with global telecom clients, I re-architected our production AI assistant on the OpenAI Responses API with MCP tool-calling and multi-source RAG, own our ~1B-row data warehouse, and deployed production XGBoost fuel-consumption forecasting across remote African sites — instrumented end-to-end with LLM usage and cost telemetry.",
+            "Alongside industry work, I completed my M.Sc. in Information Systems at the University of Haifa (GPA 90, Thesis 95), authoring three first-author publications — including IJHCI (Taylor & Francis) — on generative AI, Latent Personal Analysis (LPA) stylometry, and human–AI interaction, and receiving the 2025 Research Excellence Award. Outside work, I build practical, local-first tools for developers and real people — from verification harnesses for coding agents to elder-accessible TV and Bluetooth medical apps built for my family."
         ]
     },
 
@@ -224,24 +224,6 @@ const portfolioData = {
             featured: true
         },
         {
-            id: "prompt-queue",
-            type: "project",
-            category: "ai",
-            title: "PromptQueueRunner",
-            description: "CLI tool for batch processing prompts with local LLMs. Queue prompts, customize system roles, and automate response generation.",
-            image: null, // Use logo instead
-            icon: "assets/images/PromptQueueRunner.webp",
-            iconZoom: 2.1, // Crop into the central "R" emblem at icon size
-            iconFocus: "50% 36%",
-            platform: "CLI Tool",
-            downloadFile: null,
-            githubUrl: "https://github.com/Roialfassi/PromptQueueRunner",
-            liveUrl: null,
-            tags: ["Python", "LLM", "CLI", "Automation"],
-            featured: true
-        },
-        // ===== DATA, EDTECH, FINANCE & WEB =====
-        {
             id: "csharp-learning",
             type: "project",
             category: "web",
@@ -256,6 +238,24 @@ const portfolioData = {
             liveUrl: "https://roialfassi.github.io/csharp-learning-site/",
             tags: ["React 19", "TypeScript", "In-Browser Compiler", "EdTech"],
             featured: true
+        },
+        // ===== MORE PROJECTS (Tools, Data & Finance) =====
+        {
+            id: "prompt-queue",
+            type: "project",
+            category: "ai",
+            title: "PromptQueueRunner",
+            description: "CLI tool for batch processing prompts with local LLMs. Queue prompts, customize system roles, and automate response generation.",
+            image: null, // Use logo instead
+            icon: "assets/images/PromptQueueRunner.webp",
+            iconZoom: 2.1, // Crop into the central "R" emblem at icon size
+            iconFocus: "50% 36%",
+            platform: "CLI Tool",
+            downloadFile: null,
+            githubUrl: "https://github.com/Roialfassi/PromptQueueRunner",
+            liveUrl: null,
+            tags: ["Python", "LLM", "CLI", "Automation"],
+            featured: false
         },
         {
             id: "world-temp",
@@ -272,7 +272,7 @@ const portfolioData = {
             githubUrl: "https://github.com/Roialfassi/ViZ_Project",
             liveUrl: "https://roialfassi.github.io/ViZ_Project/",
             tags: ["D3.js", "JavaScript", "Data Visualization"],
-            featured: true
+            featured: false
         },
         {
             id: "stock-comparator",
@@ -288,7 +288,7 @@ const portfolioData = {
             githubUrl: "https://github.com/Roialfassi/Stock_Comparator",
             liveUrl: "https://stock-comparator.streamlit.app/",
             tags: ["Python", "Streamlit", "Finance", "yFinance"],
-            featured: true
+            featured: false
         },
         {
             id: "buying-vs-renting",
@@ -304,7 +304,7 @@ const portfolioData = {
             githubUrl: "https://github.com/Roialfassi/BuyingVsRenting",
             liveUrl: "https://roialfassi.github.io/BuyingVsRenting/",
             tags: ["TypeScript", "Vite", "Fluent UI", "Finance"],
-            featured: true
+            featured: false
         },
         {
             id: "personal-finances",
@@ -320,7 +320,7 @@ const portfolioData = {
             githubUrl: "https://github.com/Roialfassi/PersonalFinances",
             liveUrl: "https://roialfassi.github.io/PersonalFinances/",
             tags: ["React", "TypeScript", "Vite", "Finance"],
-            featured: true
+            featured: false
         },
         {
             id: "weight-calculator",
@@ -336,7 +336,7 @@ const portfolioData = {
             githubUrl: "https://github.com/Roialfassi/weight-loss-calculator",
             liveUrl: "https://roialfassi.github.io/weight-loss-calculator/",
             tags: ["React", "JavaScript", "Health"],
-            featured: true
+            featured: false
         }
     ],
 

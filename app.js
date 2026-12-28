@@ -112,6 +112,10 @@ function populateFeaturedWork() {
         const card = document.createElement('article');
         card.className = 'app-card';
         card.dataset.category = item.category || 'all';
+        card.dataset.featured = item.featured ? 'true' : 'false';
+        if (!item.featured) {
+            card.classList.add('is-hidden');
+        }
         card.style.animationDelay = `${index * 0.08}s`;
 
         // Primary action: apps download/install, projects open the live demo
@@ -119,16 +123,18 @@ function populateFeaturedWork() {
         let primaryAction = '';
         if (item.type === 'app' && item.downloadFile) {
             const isPlayStore = /play\.google\.com/i.test(item.downloadFile);
+            const isPlayBeta = /play\.google\.com\/apps\/internaltest/i.test(item.downloadFile);
             const isExternal = /^https?:\/\//i.test(item.downloadFile);
             const downloadAttrs = isExternal
                 ? `href="${item.downloadFile}" target="_blank" rel="noopener noreferrer"`
                 : `href="${item.downloadFile}" download`;
+            const titleAttr = isPlayBeta ? ' title="Google Play Closed Beta"' : '';
             const downloadIcon = isPlayStore
                 ? `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.39 12l2.308-2.491zM5.864 2.658L16.802 8.99l-2.303 2.303-8.635-8.635z"/></svg>`
                 : `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`;
-            const downloadLabel = isPlayStore ? 'Get on Google Play' : 'Download';
+            const downloadLabel = isPlayBeta ? 'Google Play (Beta)' : (isPlayStore ? 'Get on Google Play' : 'Download');
             primaryAction = `
-                <a ${downloadAttrs} class="btn btn-download">
+                <a ${downloadAttrs}${titleAttr} class="btn btn-download">
                     ${downloadIcon}
                     <span>${downloadLabel}</span>
                 </a>
@@ -149,6 +155,7 @@ function populateFeaturedWork() {
             `;
         }
         const githubIsPrimary = item.type !== 'app' && !item.liveUrl && item.githubUrl;
+        const actionCount = (primaryAction ? 1 : 0) + (item.releaseUrl ? 1 : 0) + (item.githubUrl && !githubIsPrimary ? 1 : 0);
 
         card.innerHTML = `
             <div class="app-body">
@@ -169,7 +176,7 @@ function populateFeaturedWork() {
                         ${item.tags.map(tag => `<span class="feature">${tag}</span>`).join('')}
                     </div>
                 </div>
-                <div class="app-actions">
+                <div class="app-actions${actionCount >= 3 ? ' app-actions-triple' : ''}">
                     ${primaryAction}
                     ${item.releaseUrl ? `
                         <a href="${item.releaseUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-release" title="View Release">
@@ -192,10 +199,11 @@ function populateFeaturedWork() {
     const filtersContainer = document.getElementById('apps-filters');
     if (filtersContainer) {
         const categories = [
-            { id: 'all', label: 'All Work' },
+            { id: 'featured', label: 'Featured' },
             { id: 'ai', label: 'AI, NLP & Agents' },
             { id: 'apps', label: 'Apps & Systems' },
-            { id: 'web', label: 'Data, Finance & Web' }
+            { id: 'web', label: 'Data, Finance & Web' },
+            { id: 'all', label: `All Work (${featuredWork.length})` }
         ];
 
         categories.forEach((cat, idx) => {
@@ -215,7 +223,9 @@ function populateFeaturedWork() {
                 });
 
                 container.querySelectorAll('.app-card').forEach(card => {
-                    const show = cat.id === 'all' || card.dataset.category === cat.id;
+                    const show = cat.id === 'all'
+                        || (cat.id === 'featured' && card.dataset.featured === 'true')
+                        || card.dataset.category === cat.id;
                     card.classList.toggle('is-hidden', !show);
                     if (show) {
                         card.classList.add('animate-in');
@@ -254,9 +264,9 @@ function populateSkills() {
     if (!container) return;
 
     const skillIcons = {
-        python: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.31.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.83l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.68H3.23l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l10.06.05h.1l.09-.01.09-.02.08-.03.07-.04.06-.05.05-.05.04-.06.03-.07.02-.07.01-.08v-.71l.02-.14.03-.12.05-.11.06-.1.07-.08.08-.07.1-.06.11-.05.12-.04.13-.02h.14l.07.01z"/></svg>`,
+        python: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.914 0C5.82 0 6.2 2.656 6.2 2.656l.007 2.752h5.814v.826H3.9S0 5.789 0 11.969c0 6.18 3.403 5.96 3.403 5.96h2.03v-2.867s-.109-3.42 3.35-3.42h5.766s3.24.052 3.24-3.148V3.202S18.28 0 11.914 0zM8.708 1.85a1.046 1.046 0 1 1 0 2.092 1.046 1.046 0 0 1 0-2.092z"/><path d="M12.086 24c6.094 0 5.714-2.656 5.714-2.656l-.007-2.752h-5.814v-.826h8.121S24 18.211 24 12.031c0-6.18-3.403-5.96-3.403-5.96h-2.03v2.867s.109 3.42-3.35 3.42H9.451s-3.24-.052-3.24 3.148v5.292S5.72 24 12.086 24zm3.206-1.85a1.046 1.046 0 1 1 0-2.092 1.046 1.046 0 0 1 0 2.092z"/></svg>`,
         kotlin: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M1.3,24l11.4-11.4L24,24H1.3z M0,0h12L0,12.6V0z M12,0L0,12.6V24l12-12l12,12V0H12z"/></svg>`,
-        javascript: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067z"/></svg>`,
+        javascript: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><line x1="12" y1="22" x2="12" y2="15.5"/><polyline points="22 8.5 12 15.5 2 8.5"/></svg>`,
         git: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.546 10.93L13.067.452c-.604-.603-1.582-.603-2.188 0L8.708 2.627l2.76 2.76c.645-.215 1.379-.07 1.889.441.516.515.658 1.258.438 1.9l2.658 2.66c.645-.223 1.387-.078 1.9.435.721.72.721 1.884 0 2.604-.719.719-1.881.719-2.6 0-.539-.541-.674-1.337-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348.713.721.713 1.883 0 2.6-.719.721-1.889.721-2.609 0-.719-.719-.719-1.879 0-2.598.182-.18.387-.316.605-.406V8.835c-.217-.091-.424-.222-.6-.401-.545-.545-.676-1.342-.396-2.009L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477c.604.604 1.582.604 2.186 0l10.43-10.43c.605-.603.605-1.582 0-2.187"/></svg>`,
         android: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.341c-.5 0-.904-.404-.904-.904s.404-.904.904-.904.904.404.904.904-.404.904-.904.904m-11.046 0c-.5 0-.904-.404-.904-.904s.404-.904.904-.904.904.404.904.904-.404.904-.904.904m11.4-6.057l1.96-3.394c.108-.188.044-.428-.144-.536-.188-.108-.428-.043-.536.144l-1.986 3.439C15.584 8.27 13.863 7.87 12 7.87c-1.863 0-3.584.4-5.17 1.067L4.844 5.498c-.108-.187-.348-.252-.536-.144-.188.108-.252.348-.144.536l1.96 3.394C2.69 11.081.344 14.543.344 18.5h23.312c0-3.957-2.346-7.419-5.779-9.216z"/></svg>`,
         d3: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.312 12C13.312 5.718 8.22.625 1.937.625v5.156c3.395 0 6.156 2.76 6.156 6.156v.063c0 3.395-2.76 6.156-6.156 6.156v5.156c6.282 0 11.375-5.092 11.375-11.375v-.063z"/></svg>`,
@@ -266,7 +276,7 @@ function populateSkills() {
         compose: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>`,
         streamlit: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.57 2.15a.72.72 0 0 0-.72 0l-9.6 5.54a.72.72 0 0 0 0 1.25l9.6 5.54a.72.72 0 0 0 .72 0l9.6-5.54a.72.72 0 0 0 0-1.25z"/></svg>`,
         pandas: `<svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="2" width="4" height="8" rx="1"/><rect x="4" y="14" width="4" height="8" rx="1"/><rect x="10" y="6" width="4" height="12" rx="1"/><rect x="16" y="2" width="4" height="8" rx="1"/><rect x="16" y="14" width="4" height="8" rx="1"/></svg>`,
-        aws: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.763 10.036c0 .296.032.535.088.71.064.176.144.368.256.576.04.063.056.127.056.183 0 .08-.048.16-.152.24l-.503.335a.383.383 0 0 1-.208.072c-.08 0-.16-.04-.239-.112a2.47 2.47 0 0 1-.287-.375 6.18 6.18 0 0 1-.248-.471c-.622.734-1.405 1.101-2.347 1.101-.67 0-1.205-.191-1.596-.574-.391-.384-.59-.894-.59-1.533 0-.678.239-1.23.726-1.644.487-.415 1.133-.623 1.955-.623.272 0 .551.024.846.064.296.04.6.104.918.176v-.583c0-.607-.127-1.03-.375-1.277-.255-.248-.686-.367-1.3-.367-.28 0-.568.031-.863.103-.296.064-.583.16-.862.272a2.287 2.287 0 0 1-.28.104.488.488 0 0 1-.127.023c-.112 0-.168-.08-.168-.247v-.391c0-.128.016-.224.056-.28a.597.597 0 0 1 .224-.167c.279-.144.614-.264 1.005-.36a4.84 4.84 0 0 1 1.246-.151c.95 0 1.644.216 2.091.647.439.43.662 1.085.662 1.963v2.586z"/></svg>`,
+        aws: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/><path d="M8 15c2.5 1.8 5.5 1.8 8 0"/><polyline points="15 13.5 16.5 15 15 16.5"/></svg>`,
         sql: `<svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>`,
         docker: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.82 17.275c-.684 0-1.304-.264-1.74-.756-.552-.607-.736-1.483-.52-2.463.02-.092.195-.793.86-1.603.398-.484.94-.924 1.612-1.31a6.323 6.323 0 0 1 1.14-.523c-.148-.18-.28-.37-.398-.565-.552-.913-.654-1.926-.287-2.856.31-.786.91-1.398 1.696-1.727.24-.1.495-.17.76-.21.54-.082 1.09-.04 1.64.124.187.056.37.126.547.21-.18-.43-.27-.9-.27-1.4 0-.97.35-1.87.98-2.54.67-.7 1.57-1.1 2.54-1.14h.14c.97 0 1.87.35 2.54.99.7.67 1.1 1.58 1.14 2.55.04.78-.17 1.52-.56 2.15.62-.25 1.29-.38 2-.38 1.1 0 2.12.38 2.96 1.07.92.75 1.54 1.84 1.7 2.99.02.14.03.28.03.42 0 .34-.04.67-.1 1-.16.76-.5 1.48-.99 2.09-.54.67-1.24 1.2-2.04 1.54-.73.31-1.52.48-2.33.5h-.1c-.95.02-9.36.02-11.93 0z"/></svg>`,
         cloud: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>`,
@@ -492,4 +502,18 @@ function initializeImageLoading() {
             });
         }
     });
+
+    const timelineFrame = document.querySelector('.about-timeline-frame');
+    if (timelineFrame) {
+        const scrollToPresent = () => {
+            if (timelineFrame.scrollWidth > timelineFrame.clientWidth) {
+                timelineFrame.scrollLeft = timelineFrame.scrollWidth;
+            }
+        };
+        const timelineImg = timelineFrame.querySelector('img');
+        if (timelineImg && !timelineImg.complete) {
+            timelineImg.addEventListener('load', scrollToPresent, { once: true });
+        }
+        requestAnimationFrame(scrollToPresent);
+    }
 }
