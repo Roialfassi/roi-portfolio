@@ -27,24 +27,28 @@ const portfolioData = {
     // ==========================================
     services: [
         {
-            title: "GenAI & Machine Learning",
-            description: "Production GenAI systems — tool-calling assistants, RAG pipelines, and agents (MCP) — plus predictive ML and intelligent automation. From prototype to deployment.",
-            icon: "ai"
+            title: "Production GenAI & Agentic Systems",
+            description: "Architecting tool-calling assistants, MCP integrations, and hybrid RAG over structured and unstructured data — instrumented with custom evals, guardrails, and LLM usage/cost telemetry.",
+            icon: "ai",
+            highlights: ["OpenAI Responses API", "MCP & Tool Calling", "End-to-End RAG", "Evals & Guardrails"]
         },
         {
-            title: "Data Engineering",
-            description: "ETL/ELT pipelines, data warehouse design, and large-scale processing (~1B rows across 10+ sources). Cloud infrastructure on Azure and AWS for analytics and ML.",
-            icon: "data"
+            title: "Data Architecture & Predictive ML",
+            description: "Owning cloud data warehouses and Python ETL/ELT pipelines at ~1B-row scale across 10+ sources, powering production forecasting models and anomaly-detection analytics.",
+            icon: "data",
+            highlights: ["~1B-Row Data Warehouse", "Python ETL / ELT", "XGBoost in Production", "Azure & AWS"]
         },
         {
-            title: "Full-Stack Development",
-            description: "End-to-end applications across Android (Kotlin/Compose), desktop (Python), and web (Vue.js, React). Clean architecture, modern UI.",
-            icon: "code"
+            title: "End-to-End Product Engineering",
+            description: "Shipping complete applications across web (TypeScript, React, Vue), desktop (Python/PyQt, Electron, C#), and Android/TV (Kotlin, Jetpack Compose) built for real-world usability and accessibility.",
+            icon: "code",
+            highlights: ["Python & FastAPI", "TypeScript / React / Vue", "Kotlin & Compose", "Desktop & BLE"]
         },
         {
-            title: "Research & Analysis",
-            description: "Academic background with three first-author publications, including IJHCI (Taylor & Francis). Data-driven insights, LLM evaluation, and technical documentation.",
-            icon: "research"
+            title: "Applied AI Research & Evaluation",
+            description: "Translating empirical NLP and Human–AI Interaction research into rigorous system design — backed by three first-author publications (IJHCI) and the University of Haifa Research Excellence Award.",
+            icon: "research",
+            highlights: ["3× First-Author (IJHCI)", "LLM Stylometry (LPA)", "Human–AI Interaction", "Benchmarking"]
         }
     ],
 
@@ -62,22 +66,28 @@ const portfolioData = {
     // SKILLS / TECH STACK
     // ==========================================
     skills: [
-        // GenAI & ML
-        { name: "Python", icon: "python", category: "core" },
-        { name: "LLMs & GenAI", icon: "llm", category: "core" },
-        { name: "RAG & Agents", icon: "ai", category: "core" },
-        { name: "Machine Learning", icon: "ai", category: "core" },
-        { name: "NLP", icon: "nlp", category: "core" },
-        // Data & Cloud
-        { name: "SQL", icon: "sql", category: "data" },
-        { name: "Pandas", icon: "pandas", category: "data" },
-        { name: "Azure", icon: "cloud", category: "data" },
-        { name: "AWS", icon: "aws", category: "data" },
-        { name: "Docker", icon: "docker", category: "data" },
-        // Development
-        { name: "Kotlin", icon: "kotlin", category: "dev" },
-        { name: "JavaScript", icon: "javascript", category: "dev" },
-        { name: "Git", icon: "git", category: "tools" }
+        // GenAI & Agents
+        { name: "OpenAI & Claude APIs", icon: "llm", category: "genai" },
+        { name: "MCP & Tool Calling", icon: "ai", category: "genai" },
+        { name: "RAG & Vector DBs", icon: "sql", category: "genai" },
+        { name: "LLM Evals & Guardrails", icon: "shield", category: "genai" },
+        { name: "Ollama & vLLM", icon: "terminal", category: "genai" },
+        // ML, NLP & Data
+        { name: "PyTorch & Hugging Face", icon: "ai", category: "ml_data" },
+        { name: "XGBoost & scikit-learn", icon: "chart", category: "ml_data" },
+        { name: "NLP & Embeddings", icon: "nlp", category: "ml_data" },
+        { name: "SQL & Data Warehousing", icon: "sql", category: "ml_data" },
+        { name: "Python ETL & Pandas", icon: "pandas", category: "ml_data" },
+        // Cloud & Infrastructure
+        { name: "Azure & Azure OpenAI", icon: "cloud", category: "cloud_ops" },
+        { name: "AWS (EC2, S3)", icon: "aws", category: "cloud_ops" },
+        { name: "Docker & Kubernetes", icon: "docker", category: "cloud_ops" },
+        { name: "GitHub Actions CI/CD", icon: "git", category: "cloud_ops" },
+        // Languages & Frameworks
+        { name: "Python & FastAPI", icon: "python", category: "dev" },
+        { name: "TypeScript · React · Vue", icon: "javascript", category: "dev" },
+        { name: "Kotlin & Jetpack Compose", icon: "kotlin", category: "dev" },
+        { name: "C# / .NET", icon: "code", category: "dev" }
     ],
 
     // ==========================================
@@ -88,6 +98,7 @@ const portfolioData = {
         {
             id: "iptv-phone",
             type: "app",
+            category: "apps",
             title: "Alfassi Phone TV",
             description: "IPTV streaming app for Android built with Kotlin and Jetpack Compose. M3U playlist support, Chromecast integration, favorites, history, and offline downloads.",
             image: null, // Use logo instead
@@ -102,6 +113,7 @@ const portfolioData = {
         {
             id: "iptv-tv",
             type: "app",
+            category: "apps",
             title: "Alfassi TV",
             description: "Android TV app with elder-friendly 'Easy Mode'. Large buttons, simple navigation, and familiar channel switching for accessibility.",
             image: null, // Use logo instead
@@ -116,6 +128,7 @@ const portfolioData = {
         {
             id: "iptv-desktop",
             type: "app",
+            category: "apps",
             title: "IPTV Saba",
             description: "Desktop IPTV application with multi-profile support, channel favorites, watch history, and 'Easy Mode' for elderly users.",
             image: null, // Use logo instead
@@ -128,10 +141,126 @@ const portfolioData = {
             tags: ["Python", "PyQt", "VLC", "Multi-Profile"],
             featured: true
         },
-        // ===== PROJECTS (Web/Data) =====
+        // ===== AI, NLP & AGENTS =====
+        {
+            id: "dimmer",
+            type: "project",
+            category: "ai",
+            title: "dimmer — Agentic Coding Harness",
+            description: "Verification-first pipeline for AI coding agents (Claude Code, Codex, OpenCode). Isolates runs in git worktrees, guards test and CI files against tampering, evaluates out-of-repo holdout tests, and enforces budget limits.",
+            image: null,
+            icon: null,
+            glyph: "agent",
+            platform: "Agent Harness",
+            downloadFile: null,
+            githubUrl: "https://github.com/Roialfassi/Software-Factory-Example",
+            liveUrl: null,
+            tags: ["TypeScript", "AI Agents", "Holdout Evals", "Git Worktrees"],
+            featured: true
+        },
+        {
+            id: "recipe-assistant",
+            type: "project",
+            category: "ai",
+            title: "Recipe Chat Assistant",
+            description: "Multi-provider AI cooking assistant supporting 8 cloud and local LLM backends (OpenAI, Anthropic, Gemini, Ollama). Features live token streaming, multimodal dish-photo input, Pydantic structured schemas, SQLite pantry planning, and CLI/REST modes.",
+            image: null,
+            icon: null,
+            glyph: "sparkles",
+            platform: "Desktop & API",
+            downloadFile: null,
+            githubUrl: "https://github.com/Roialfassi/Recipe-Chat-Assistant-Application",
+            liveUrl: null,
+            tags: ["Python", "LLMs & Multimodal", "Pydantic", "PyQt5", "SQLite"],
+            featured: true
+        },
+        {
+            id: "nlp-il-index",
+            type: "project",
+            category: "ai",
+            title: "NLP IL Index",
+            description: "Bilingual (Hebrew/English) NLP resource index and leveled learning roadmap cataloging 488 schema-validated corpora, models, benchmarks, and papers with instant client-side search and automated CI validation.",
+            image: null,
+            icon: null,
+            glyph: "language",
+            platform: "Web App",
+            downloadFile: null,
+            githubUrl: "https://github.com/Roialfassi/NLP-IL-INDEX",
+            liveUrl: "https://roialfassi.github.io/NLP-IL-INDEX/",
+            tags: ["Vue 3", "NLP", "Hebrew AI", "Fuse.js", "CI Validation"],
+            featured: true
+        },
+        // ===== SYSTEMS & LOCAL-FIRST DESKTOP =====
+        {
+            id: "smart-gallery",
+            type: "project",
+            category: "apps",
+            title: "Smart Gallery Timeline",
+            description: "Local-first photo timeline that discovers trips, places, and years across existing folders. Search in natural language, browse interactive trip views, and generate slideshows or videos over a local SQLite catalog — 100% offline.",
+            image: null,
+            icon: null,
+            glyph: "gallery",
+            platform: "Desktop App",
+            downloadFile: null,
+            githubUrl: "https://github.com/Roialfassi/Smart-Gallery-Timeline",
+            liveUrl: null,
+            tags: ["JavaScript", "Node.js", "Electron", "SQLite", "Local-First"],
+            featured: true
+        },
+        {
+            id: "pulseguard",
+            type: "project",
+            category: "apps",
+            title: "PulseGuard",
+            description: "Elder-accessible Windows desktop app reading blood pressure from Omron monitors over Bluetooth LE. Engineered around mid-inflation BLE radio drops to deliver zero-jargon, actionable health feedback.",
+            image: null,
+            icon: null,
+            glyph: "pulse",
+            platform: "Windows",
+            downloadFile: null,
+            githubUrl: "https://github.com/Roialfassi/Pulseguard",
+            liveUrl: null,
+            tags: ["C# / .NET", "Bluetooth LE", "Health Tech", "Accessibility"],
+            featured: true
+        },
+        {
+            id: "prompt-queue",
+            type: "project",
+            category: "ai",
+            title: "PromptQueueRunner",
+            description: "CLI tool for batch processing prompts with local LLMs. Queue prompts, customize system roles, and automate response generation.",
+            image: null, // Use logo instead
+            icon: "assets/images/PromptQueueRunner.webp",
+            iconZoom: 2.1, // Crop into the central "R" emblem at icon size
+            iconFocus: "50% 36%",
+            platform: "CLI Tool",
+            downloadFile: null,
+            githubUrl: "https://github.com/Roialfassi/PromptQueueRunner",
+            liveUrl: null,
+            tags: ["Python", "LLM", "CLI", "Automation"],
+            featured: true
+        },
+        // ===== DATA, EDTECH, FINANCE & WEB =====
+        {
+            id: "csharp-learning",
+            type: "project",
+            category: "web",
+            title: "C# & C Learning Platform",
+            description: "Interactive Hebrew-first (RTL) learning platform featuring two complete 15-module courses in C# and C — with theory lessons, quizzes, mini-projects, and an in-browser C compiler with automated exercise grading.",
+            image: null,
+            icon: null,
+            glyph: "education",
+            platform: "Web App",
+            downloadFile: null,
+            githubUrl: "https://github.com/Roialfassi/csharp-learning-site",
+            liveUrl: "https://roialfassi.github.io/csharp-learning-site/",
+            tags: ["React 19", "TypeScript", "In-Browser Compiler", "EdTech"],
+            featured: true
+        },
         {
             id: "world-temp",
             type: "project",
+            category: "web",
             title: "Global Temperature Dashboard",
             description: "Interactive data visualization of global temperature changes. D3.js-powered world maps, bubble charts, line graphs, and scatterplots with time-series animation.",
             image: null, // Use logo instead
@@ -148,6 +277,7 @@ const portfolioData = {
         {
             id: "stock-comparator",
             type: "project",
+            category: "web",
             title: "Stock Comparator",
             description: "Streamlit app for comparing historical performance of stocks, ETFs, and index funds. Interactive charts and comparative analytics.",
             image: null, // Use glyph icon instead
@@ -161,39 +291,9 @@ const portfolioData = {
             featured: true
         },
         {
-            id: "prompt-queue",
-            type: "project",
-            title: "PromptQueueRunner",
-            description: "CLI tool for batch processing prompts with local LLMs. Queue prompts, customize system roles, and automate response generation.",
-            image: null, // Use logo instead
-            icon: "assets/images/PromptQueueRunner.webp",
-            iconZoom: 2.1, // Crop into the central "R" emblem at icon size
-            iconFocus: "50% 36%",
-            platform: "CLI Tool",
-            downloadFile: null,
-            githubUrl: "https://github.com/Roialfassi/PromptQueueRunner",
-            liveUrl: null,
-            tags: ["Python", "LLM", "CLI", "Automation"],
-            featured: true
-        },
-        {
-            id: "weight-calculator",
-            type: "project",
-            title: "Weight Loss Calculator",
-            description: "Web app for calculating weight loss timelines, walking goals, BMI, and calorie deficits. Dark mode and health-aware warnings.",
-            image: null, // Use glyph icon instead
-            icon: null,
-            glyph: "health",
-            platform: "Web App",
-            downloadFile: null,
-            githubUrl: "https://github.com/Roialfassi/weight-loss-calculator",
-            liveUrl: "https://roialfassi.github.io/weight-loss-calculator/",
-            tags: ["React", "JavaScript", "Health"],
-            featured: true
-        },
-        {
             id: "buying-vs-renting",
             type: "project",
+            category: "web",
             title: "Buying vs. Renting Calculator",
             description: "Financial decision tool comparing buying vs. renting a home over time — modeling opportunity cost and investment returns, not just monthly payments. Break-even analysis, regional presets, and shareable scenario URLs.",
             image: null, // Use logo instead
@@ -209,6 +309,7 @@ const portfolioData = {
         {
             id: "personal-finances",
             type: "project",
+            category: "web",
             title: "Salary Budget Splitter",
             description: "Local-first budgeting app that turns take-home pay into a practical monthly budget. Multiple pay frequencies, budget templates (50/30/20, Ramsey, savings/debt-focused), one-click balancing, and CSV/JSON export — fully browser-based, no backend.",
             image: null, // Use glyph icon instead
@@ -220,6 +321,22 @@ const portfolioData = {
             liveUrl: "https://roialfassi.github.io/PersonalFinances/",
             tags: ["React", "TypeScript", "Vite", "Finance"],
             featured: true
+        },
+        {
+            id: "weight-calculator",
+            type: "project",
+            category: "web",
+            title: "Weight Loss Calculator",
+            description: "Web app for calculating weight loss timelines, walking goals, BMI, and calorie deficits. Dark mode and health-aware warnings.",
+            image: null, // Use glyph icon instead
+            icon: null,
+            glyph: "health",
+            platform: "Web App",
+            downloadFile: null,
+            githubUrl: "https://github.com/Roialfassi/weight-loss-calculator",
+            liveUrl: "https://roialfassi.github.io/weight-loss-calculator/",
+            tags: ["React", "JavaScript", "Health"],
+            featured: true
         }
     ],
 
@@ -230,29 +347,35 @@ const portfolioData = {
         {
             id: "fanfiction-ai",
             title: "Fanfiction in the Age of AI: Community Perspectives on Creativity, Authenticity and Adoption",
-            journal: "IJHCI · Taylor & Francis",
+            journal: "IJHCI · Taylor & Francis · Vol. 42(5)",
             year: "2025",
-            description: "First-author study in the International Journal of Human–Computer Interaction (Vol. 42) on how creative writing communities perceive AI-generated content — authenticity, creativity, and technology adoption in online storytelling spaces.",
-            url: "https://arxiv.org/abs/2506.18706",
-            tags: ["AI", "NLP", "HCI", "Research"]
+            badge: "8+ Citations",
+            description: "First-author journal article in the International Journal of Human–Computer Interaction (pp. 3062–3094) investigating how 157 creative writing community members perceive AI-generated content — authenticity, creativity, transparency, and adoption.",
+            url: "https://doi.org/10.1080/10447318.2025.2531272",
+            linkLabel: "Journal (DOI)",
+            secondaryUrl: "https://arxiv.org/abs/2506.18706",
+            secondaryLabel: "arXiv",
+            tags: ["GenAI", "NLP", "HCI", "Taylor & Francis"]
         },
         {
             id: "hai-gen",
             title: "Online Storytelling Spaces: Exploring Participants' Perceptions of Overt and Covert AI Agents",
-            journal: "HAI-Gen · ACM IUI 2025",
+            journal: "HAI-Gen · ACM IUI 2025 · CEUR-WS Vol-3957",
             year: "2025",
-            description: "First-author paper examining participants' perceptions of overt and covert AI agents in collaborative storytelling environments. Presented at the HAI-Gen Workshop, ACM IUI 2025, Cagliari, Italy.",
-            url: "https://arxiv.org/abs/2506.18706",
-            tags: ["Human-AI Interaction", "IUI 2025"]
+            description: "First-author workshop paper (pp. 225–235) examining how participants evaluate visible (overt) versus hidden (covert) AI agents in collaborative storytelling environments. Presented at ACM IUI 2025, Cagliari, Italy.",
+            url: "https://ceur-ws.org/Vol-3957/HAI-GEN-paper04.pdf",
+            linkLabel: "Read PDF",
+            tags: ["Human-AI Interaction", "AI Agents", "ACM IUI 2025"]
         },
         {
             id: "netscix-fanfiction",
             title: "Identifying Differences Between Human- and AI-Generated Fanfiction Stories",
-            journal: "NetsciX 2025",
+            journal: "NetSci-X 2025 · IIT Indore",
             year: "2025",
-            description: "First-author network-science study quantifying stylistic and structural differences between human- and AI-generated fanfiction, combining embedding analysis, clustering, and classification.",
-            url: "https://arxiv.org/abs/2506.18706",
-            tags: ["AI", "NLP", "Network Science"]
+            description: "First-author network-science study quantifying stylistic and structural signatures distinguishing human-written and LLM-generated stories via Latent Personal Analysis (LPA), embeddings, clustering, and classification.",
+            url: "https://netscix2025.iiti.ac.in/wp-content/uploads/2023/11/Abstract-BooK.pdf",
+            linkLabel: "Proceedings",
+            tags: ["LLM Detection", "LPA", "NLP", "Network Science"]
         }
     ],
 

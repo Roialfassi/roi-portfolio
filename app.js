@@ -60,10 +60,14 @@ function populateServicesSection() {
         const card = document.createElement('div');
         card.className = 'service-card';
         card.style.animationDelay = `${index * 0.1}s`;
+        const highlightsHtml = Array.isArray(service.highlights) && service.highlights.length
+            ? `<div class="service-highlights">${service.highlights.map(item => `<span class="feature">${item}</span>`).join('')}</div>`
+            : '';
         card.innerHTML = `
             <div class="service-icon">${serviceIcons[service.icon] || ''}</div>
             <h3 class="service-title">${service.title}</h3>
             <p class="service-description">${service.description}</p>
+            ${highlightsHtml}
         `;
         container.appendChild(card);
     });
@@ -82,14 +86,23 @@ function populateFeaturedWork() {
         'Android TV': `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></svg>`,
         'Windows': `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>`,
         'Web App': `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
-        'CLI Tool': `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>`
+        'CLI Tool': `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>`,
+        'Agent Harness': `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>`,
+        'Desktop & API': `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`,
+        'Desktop App': `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`
     };
 
     // Larger glyphs for the card icon tile (projects without a logo image)
     const glyphIcons = {
         chart: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>`,
         health: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`,
-        wallet: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg>`
+        wallet: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg>`,
+        agent: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>`,
+        sparkles: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>`,
+        language: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+        gallery: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`,
+        pulse: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`,
+        education: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`
     };
 
     const githubIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>`;
@@ -98,6 +111,7 @@ function populateFeaturedWork() {
     featuredWork.forEach((item, index) => {
         const card = document.createElement('article');
         card.className = 'app-card';
+        card.dataset.category = item.category || 'all';
         card.style.animationDelay = `${index * 0.08}s`;
 
         // Primary action: apps download/install, projects open the live demo
@@ -174,6 +188,44 @@ function populateFeaturedWork() {
         `;
         container.appendChild(card);
     });
+
+    const filtersContainer = document.getElementById('apps-filters');
+    if (filtersContainer) {
+        const categories = [
+            { id: 'all', label: 'All Work' },
+            { id: 'ai', label: 'AI, NLP & Agents' },
+            { id: 'apps', label: 'Apps & Systems' },
+            { id: 'web', label: 'Data, Finance & Web' }
+        ];
+
+        categories.forEach((cat, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `filter-btn${idx === 0 ? ' active' : ''}`;
+            btn.dataset.filter = cat.id;
+            btn.setAttribute('role', 'tab');
+            btn.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+            btn.textContent = cat.label;
+
+            btn.addEventListener('click', () => {
+                filtersContainer.querySelectorAll('.filter-btn').forEach(b => {
+                    const isActive = b === btn;
+                    b.classList.toggle('active', isActive);
+                    b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                });
+
+                container.querySelectorAll('.app-card').forEach(card => {
+                    const show = cat.id === 'all' || card.dataset.category === cat.id;
+                    card.classList.toggle('is-hidden', !show);
+                    if (show) {
+                        card.classList.add('animate-in');
+                    }
+                });
+            });
+
+            filtersContainer.appendChild(btn);
+        });
+    }
 }
 
 /**
@@ -217,17 +269,43 @@ function populateSkills() {
         aws: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.763 10.036c0 .296.032.535.088.71.064.176.144.368.256.576.04.063.056.127.056.183 0 .08-.048.16-.152.24l-.503.335a.383.383 0 0 1-.208.072c-.08 0-.16-.04-.239-.112a2.47 2.47 0 0 1-.287-.375 6.18 6.18 0 0 1-.248-.471c-.622.734-1.405 1.101-2.347 1.101-.67 0-1.205-.191-1.596-.574-.391-.384-.59-.894-.59-1.533 0-.678.239-1.23.726-1.644.487-.415 1.133-.623 1.955-.623.272 0 .551.024.846.064.296.04.6.104.918.176v-.583c0-.607-.127-1.03-.375-1.277-.255-.248-.686-.367-1.3-.367-.28 0-.568.031-.863.103-.296.064-.583.16-.862.272a2.287 2.287 0 0 1-.28.104.488.488 0 0 1-.127.023c-.112 0-.168-.08-.168-.247v-.391c0-.128.016-.224.056-.28a.597.597 0 0 1 .224-.167c.279-.144.614-.264 1.005-.36a4.84 4.84 0 0 1 1.246-.151c.95 0 1.644.216 2.091.647.439.43.662 1.085.662 1.963v2.586z"/></svg>`,
         sql: `<svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>`,
         docker: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.82 17.275c-.684 0-1.304-.264-1.74-.756-.552-.607-.736-1.483-.52-2.463.02-.092.195-.793.86-1.603.398-.484.94-.924 1.612-1.31a6.323 6.323 0 0 1 1.14-.523c-.148-.18-.28-.37-.398-.565-.552-.913-.654-1.926-.287-2.856.31-.786.91-1.398 1.696-1.727.24-.1.495-.17.76-.21.54-.082 1.09-.04 1.64.124.187.056.37.126.547.21-.18-.43-.27-.9-.27-1.4 0-.97.35-1.87.98-2.54.67-.7 1.57-1.1 2.54-1.14h.14c.97 0 1.87.35 2.54.99.7.67 1.1 1.58 1.14 2.55.04.78-.17 1.52-.56 2.15.62-.25 1.29-.38 2-.38 1.1 0 2.12.38 2.96 1.07.92.75 1.54 1.84 1.7 2.99.02.14.03.28.03.42 0 .34-.04.67-.1 1-.16.76-.5 1.48-.99 2.09-.54.67-1.24 1.2-2.04 1.54-.73.31-1.52.48-2.33.5h-.1c-.95.02-9.36.02-11.93 0z"/></svg>`,
-        cloud: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>`
+        cloud: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>`,
+        shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>`,
+        terminal: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>`,
+        chart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>`,
+        code: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>`
     };
 
+    const categoryLabels = {
+        genai: 'GenAI & Agents',
+        ml_data: 'ML, NLP & Data',
+        cloud_ops: 'Cloud & Infrastructure',
+        dev: 'Languages & Frameworks'
+    };
+
+    const grouped = {};
     skills.forEach(skill => {
-        const el = document.createElement('div');
-        el.className = 'skill-item';
-        el.innerHTML = `
-            <div class="skill-icon">${skillIcons[skill.icon] || ''}</div>
-            <span class="skill-name">${skill.name}</span>
+        const key = skill.category || 'other';
+        if (!grouped[key]) grouped[key] = [];
+        grouped[key].push(skill);
+    });
+
+    Object.keys(categoryLabels).forEach(key => {
+        if (!grouped[key] || !grouped[key].length) return;
+        const groupEl = document.createElement('div');
+        groupEl.className = 'skill-group';
+        groupEl.innerHTML = `
+            <span class="skill-group-label">${categoryLabels[key]}</span>
+            <div class="skill-group-items">
+                ${grouped[key].map(skill => `
+                    <div class="skill-item">
+                        <div class="skill-icon">${skillIcons[skill.icon] || ''}</div>
+                        <span class="skill-name">${skill.name}</span>
+                    </div>
+                `).join('')}
+            </div>
         `;
-        container.appendChild(el);
+        container.appendChild(groupEl);
     });
 }
 
@@ -244,6 +322,8 @@ function populatePublications() {
         el.className = 'publication-card';
         el.style.animationDelay = `${index * 0.1}s`;
 
+        const externalSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
+
         el.innerHTML = `
             <div class="publication-icon">
                 <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
@@ -252,6 +332,7 @@ function populatePublications() {
                 <div class="publication-meta">
                     <span class="publication-journal">${pub.journal}</span>
                     <span class="publication-year">${pub.year}</span>
+                    ${pub.badge ? `<span class="publication-badge">${pub.badge}</span>` : ''}
                 </div>
                 <h3 class="publication-title">${pub.title}</h3>
                 <p class="publication-description">${pub.description}</p>
@@ -259,10 +340,18 @@ function populatePublications() {
                     ${pub.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
                 </div>
             </div>
-            <a href="${pub.url}" target="_blank" rel="noopener noreferrer" class="publication-link">
-                <span>Read</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
+            <div class="publication-actions">
+                <a href="${pub.url}" target="_blank" rel="noopener noreferrer" class="publication-link">
+                    <span>${pub.linkLabel || 'Read'}</span>
+                    ${externalSvg}
+                </a>
+                ${pub.secondaryUrl ? `
+                    <a href="${pub.secondaryUrl}" target="_blank" rel="noopener noreferrer" class="publication-link secondary">
+                        <span>${pub.secondaryLabel || 'Preprint'}</span>
+                        ${externalSvg}
+                    </a>
+                ` : ''}
+            </div>
         `;
         container.appendChild(el);
     });
