@@ -9,6 +9,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initializeScrollAnimations();
     initializeParallax();
     initializeImageLoading();
+    initializeContactActions();
+    initializePreviewModal();
 });
 
 /**
@@ -22,7 +24,7 @@ function initializePortfolio() {
     populateAboutSection();
     populateSkills();
     populatePublications();
-    populateSocialLinks();
+    populateCollaborations();
 }
 
 /**
@@ -107,6 +109,7 @@ function populateFeaturedWork() {
 
     const githubIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>`;
     const externalIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`;
+    const previewIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`;
 
     featuredWork.forEach((item, index) => {
         const card = document.createElement('article');
@@ -155,7 +158,8 @@ function populateFeaturedWork() {
             `;
         }
         const githubIsPrimary = item.type !== 'app' && !item.liveUrl && item.githubUrl;
-        const actionCount = (primaryAction ? 1 : 0) + (item.releaseUrl ? 1 : 0) + (item.githubUrl && !githubIsPrimary ? 1 : 0);
+        const hasPreview = Boolean(item.previewImage);
+        const actionCount = (primaryAction ? 1 : 0) + (hasPreview ? 1 : 0) + (item.releaseUrl ? 1 : 0) + (item.githubUrl && !githubIsPrimary ? 1 : 0);
 
         card.innerHTML = `
             <div class="app-body">
@@ -178,6 +182,12 @@ function populateFeaturedWork() {
                 </div>
                 <div class="app-actions${actionCount >= 3 ? ' app-actions-triple' : ''}">
                     ${primaryAction}
+                    ${hasPreview ? `
+                        <button type="button" class="btn btn-github btn-preview" data-preview-id="${item.id}" title="Preview App Interface">
+                            ${previewIcon}
+                            <span>Preview</span>
+                        </button>
+                    ` : ''}
                     ${item.releaseUrl ? `
                         <a href="${item.releaseUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-release" title="View Release">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4-6.3-4.6L5.7 21.4 8 14 2 9.4h7.6z"/></svg>
@@ -368,28 +378,222 @@ function populatePublications() {
 }
 
 /**
- * Populate social links
+ * Populate ways to collaborate (Contact section)
  */
-function populateSocialLinks() {
-    const { socialLinks } = portfolioData;
-    const container = document.getElementById('social-links');
-    if (!container) return;
+function populateCollaborations() {
+    const { collaborations, personal } = portfolioData;
+    const container = document.getElementById('collaborations-grid');
+    if (!container || !collaborations) return;
 
-    const icons = {
-        github: `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>`,
-        email: `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>`,
-        linkedin: `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>`
+    const collabIcons = {
+        mic: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>`,
+        compass: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,
+        build: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
+        network: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>`
     };
 
-    socialLinks.forEach(link => {
-        const a = document.createElement('a');
-        a.href = link.url;
-        a.target = link.icon !== 'email' ? '_blank' : '_self';
-        a.rel = 'noopener noreferrer';
-        a.className = 'social-link';
-        a.title = link.name;
-        a.innerHTML = icons[link.icon] || '';
-        container.appendChild(a);
+    const arrowSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;
+    const chevronSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`;
+
+    collaborations.forEach((item, index) => {
+        const card = document.createElement('article');
+        card.className = 'collab-card';
+        card.style.animationDelay = `${index * 0.08}s`;
+
+        const mailHref = `mailto:${personal.email}?subject=${encodeURIComponent(item.subject)}`;
+        const topicsHtml = Array.isArray(item.topics) && item.topics.length
+            ? `<div class="collab-topics">${item.topics.map(topic => `<span class="tag">${topic}</span>`).join('')}</div>`
+            : '';
+
+        const hasTalks = Array.isArray(item.sampleTalks) && item.sampleTalks.length > 0;
+        const drawerId = `collab-talks-${item.number}`;
+        const talksDrawerHtml = hasTalks ? `
+            <div class="collab-talks-drawer" id="${drawerId}" hidden>
+                <ul class="collab-talks-list">
+                    ${item.sampleTalks.map((talk, idx) => {
+                        const talkHref = `mailto:${personal.email}?subject=${encodeURIComponent(`Speaking Inquiry: ${talk.title}`)}`;
+                        return `
+                            <li class="collab-talk-item">
+                                <a href="${talkHref}" class="collab-talk-link">
+                                    <span class="collab-talk-index">0${idx + 1}</span>
+                                    <span class="collab-talk-body">
+                                        <span class="collab-talk-title">${talk.title}</span>
+                                        <span class="collab-talk-format">${talk.format}</span>
+                                    </span>
+                                </a>
+                            </li>
+                        `;
+                    }).join('')}
+                </ul>
+                ${item.venues ? `<p class="collab-venues">${item.venues}</p>` : ''}
+            </div>
+        ` : '';
+
+        card.innerHTML = `
+            <div class="collab-header">
+                <div class="collab-icon">${collabIcons[item.icon] || ''}</div>
+                <div class="collab-meta">
+                    <span class="collab-number">${item.number}</span>
+                    <span class="collab-badge">${item.badge}</span>
+                </div>
+            </div>
+            <h3 class="collab-title">${item.title}</h3>
+            <p class="collab-description">${item.description}</p>
+            ${topicsHtml}
+            <div class="collab-footer">
+                <a href="${mailHref}" class="collab-link">
+                    <span>${item.ctaLabel}</span>
+                    ${arrowSvg}
+                </a>
+                ${hasTalks ? `
+                    <button type="button" class="collab-talks-toggle" aria-expanded="false" aria-controls="${drawerId}">
+                        <span>Sample talks (${item.sampleTalks.length})</span>
+                        ${chevronSvg}
+                    </button>
+                ` : ''}
+            </div>
+            ${talksDrawerHtml}
+        `;
+
+        if (hasTalks) {
+            const toggleBtn = card.querySelector('.collab-talks-toggle');
+            const drawer = card.querySelector('.collab-talks-drawer');
+            if (toggleBtn && drawer) {
+                toggleBtn.addEventListener('click', () => {
+                    const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+                    toggleBtn.setAttribute('aria-expanded', String(!isOpen));
+                    drawer.hidden = isOpen;
+                    card.classList.toggle('is-open', !isOpen);
+                });
+            }
+        }
+
+        container.appendChild(card);
+    });
+}
+
+/**
+ * Contact card interactive actions (one-click Copy Email)
+ */
+function initializeContactActions() {
+    const copyBtn = document.getElementById('copy-email-btn');
+    if (!copyBtn) return;
+
+    const email = portfolioData.personal.email;
+    const label = copyBtn.querySelector('.copy-label');
+    let resetTimer = null;
+
+    const markCopied = () => {
+        copyBtn.classList.add('is-copied');
+        if (label) label.textContent = 'Copied!';
+        if (resetTimer) clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
+            copyBtn.classList.remove('is-copied');
+            if (label) label.textContent = 'Copy';
+        }, 2000);
+    };
+
+    const fallbackCopy = (text) => {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+            document.execCommand('copy');
+            markCopied();
+        } finally {
+            document.body.removeChild(textarea);
+        }
+    };
+
+    copyBtn.addEventListener('click', async () => {
+        if (navigator.clipboard && window.isSecureContext) {
+            try {
+                await navigator.clipboard.writeText(email);
+                markCopied();
+                return;
+            } catch (_) {
+                // Fall back to execCommand below
+            }
+        }
+        fallbackCopy(email);
+    });
+}
+
+/**
+ * App UI Preview Lightbox Modal
+ */
+function initializePreviewModal() {
+    const modal = document.getElementById('preview-modal');
+    if (!modal) return;
+
+    const closeBtn = document.getElementById('preview-modal-close');
+    const imgEl = document.getElementById('preview-modal-img');
+    const titleEl = document.getElementById('preview-modal-title');
+    const platformEl = document.getElementById('preview-modal-platform');
+    const noteEl = document.getElementById('preview-modal-note');
+    const playLink = document.getElementById('preview-modal-play');
+    const requestLink = document.getElementById('preview-modal-request');
+
+    let lastFocusedTrigger = null;
+
+    const openModal = (item, trigger) => {
+        lastFocusedTrigger = trigger || null;
+        titleEl.textContent = item.title;
+        platformEl.textContent = item.platform || 'App Preview';
+        imgEl.src = item.previewImage;
+        imgEl.alt = `${item.title} interface preview`;
+        noteEl.textContent = item.previewNote || item.description;
+
+        if (item.downloadFile) {
+            playLink.href = item.downloadFile;
+            playLink.hidden = false;
+        } else {
+            playLink.hidden = true;
+        }
+
+        requestLink.href = `mailto:${portfolioData.personal.email}?subject=${encodeURIComponent(`Beta Access Request: ${item.title}`)}`;
+
+        modal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        if (closeBtn) closeBtn.focus();
+    };
+
+    const closeModal = () => {
+        if (modal.hidden) return;
+        modal.hidden = true;
+        document.body.style.overflow = '';
+        if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+            lastFocusedTrigger.focus();
+        }
+    };
+
+    document.addEventListener('click', (e) => {
+        const trigger = e.target.closest('[data-preview-id]');
+        if (trigger) {
+            const id = trigger.getAttribute('data-preview-id');
+            const item = portfolioData.featuredWork.find(w => w.id === id);
+            if (item && item.previewImage) {
+                openModal(item, trigger);
+            }
+            return;
+        }
+        if (e.target.closest('[data-close-modal]')) {
+            closeModal();
+        }
+    });
+
+    if (closeBtn) {
+        closeBtn.addEventListener('click', closeModal);
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.hidden) {
+            closeModal();
+        }
     });
 }
 
@@ -470,7 +674,7 @@ function initializeScrollAnimations() {
         });
     }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
 
-    document.querySelectorAll('.section-header, .project-card, .app-card, .publication-card, .about-content, .contact-card, .service-card').forEach(el => {
+    document.querySelectorAll('.section-header, .project-card, .app-card, .publication-card, .about-content, .contact-card, .service-card, .collab-card').forEach(el => {
         el.classList.add('animate-target');
         observer.observe(el);
     });

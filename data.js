@@ -45,10 +45,10 @@ const portfolioData = {
             highlights: ["Python & FastAPI", "TypeScript / React / Vue", "Kotlin & Compose", "Desktop & BLE"]
         },
         {
-            title: "Applied AI Research & Evaluation",
-            description: "Translating empirical NLP and Human–AI Interaction research into rigorous system design — backed by three first-author publications (IJHCI) and the University of Haifa Research Excellence Award.",
+            title: "Applied AI Research & Speaking",
+            description: "Translating empirical NLP and Human–AI Interaction research into rigorous system design and technical talks — backed by three first-author publications (IJHCI), the 2025 Research Excellence Award, and academic lecturing.",
             icon: "research",
-            highlights: ["3× First-Author (IJHCI)", "LLM Stylometry (LPA)", "Human–AI Interaction", "Benchmarking"]
+            highlights: ["3× First-Author (IJHCI)", "LLM Stylometry (LPA)", "Human–AI Interaction", "Lectures & Workshops"]
         }
     ],
 
@@ -58,7 +58,7 @@ const portfolioData = {
     about: {
         paragraphs: [
             "My engineering trajectory spans mission-critical test automation at Rafael Advanced Defense Systems, building cloud NLP infrastructure and annotation platforms for Israel's National NLP Program (NNLP-IL) at Webiks, and today owning AI and data architecture at AIO Systems. Working directly with global telecom clients, I re-architected our production AI assistant on the OpenAI Responses API with MCP tool-calling and multi-source RAG, own our ~1B-row data warehouse, and deployed production XGBoost fuel-consumption forecasting across remote African sites — instrumented end-to-end with LLM usage and cost telemetry.",
-            "Alongside industry work, I completed my M.Sc. in Information Systems at the University of Haifa (GPA 90, Thesis 95), authoring three first-author publications — including IJHCI (Taylor & Francis) — on generative AI, Latent Personal Analysis (LPA) stylometry, and human–AI interaction, and receiving the 2025 Research Excellence Award. Outside work, I build practical, local-first tools for developers and real people — from verification harnesses for coding agents to elder-accessible TV and Bluetooth medical apps built for my family."
+            "Alongside industry work, I completed my M.Sc. in Information Systems at the University of Haifa (GPA 90, Thesis 95) — authoring three first-author publications including IJHCI (Taylor & Francis) on generative AI, Latent Personal Analysis (LPA) stylometry, and human–AI interaction, receiving the 2025 Research Excellence Award, and lecturing at the University of Haifa, Atid College, and international venues (ACM IUI). Outside work, I build practical, local-first tools for developers and real people — from verification harnesses for coding agents to elder-accessible TV and Bluetooth medical apps built for my family."
         ]
     },
 
@@ -94,22 +94,7 @@ const portfolioData = {
     // FEATURED WORK (Apps + Projects Combined)
     // ==========================================
     featuredWork: [
-        // ===== APPS (Downloadable) =====
-        {
-            id: "iptv-phone",
-            type: "app",
-            category: "apps",
-            title: "Alfassi Phone TV",
-            description: "IPTV streaming app for Android built with Kotlin and Jetpack Compose. M3U playlist support, Chromecast integration, favorites, history, and offline downloads.",
-            image: null, // Use logo instead
-            icon: "Resources/app_logo.jpg",
-            platform: "Android",
-            downloadFile: "https://play.google.com/apps/internaltest/4701693477024329318",
-            githubUrl: null,
-            liveUrl: null,
-            tags: ["Kotlin", "Jetpack Compose", "ExoPlayer", "Chromecast"],
-            featured: true
-        },
+        // ===== ROW 1: FLAGSHIP TV APP & AI SYSTEMS =====
         {
             id: "iptv-tv",
             type: "app",
@@ -118,6 +103,8 @@ const portfolioData = {
             description: "Android TV app with elder-friendly 'Easy Mode'. Large buttons, simple navigation, and familiar channel switching for accessibility.",
             image: null, // Use logo instead
             icon: "Resources/app_logo.jpg",
+            previewImage: "assets/images/iptv_tv_app.png",
+            previewNote: "Currently in Google Play Closed Beta — preview the elder-friendly Easy Mode TV interface above, open Google Play if you're an invited tester, or request beta access.",
             platform: "Android TV",
             downloadFile: "https://play.google.com/apps/internaltest/4698715405678683216",
             githubUrl: null,
@@ -125,23 +112,6 @@ const portfolioData = {
             tags: ["Kotlin", "Android TV", "Leanback", "Accessibility"],
             featured: true
         },
-        {
-            id: "iptv-desktop",
-            type: "app",
-            category: "apps",
-            title: "IPTV Saba",
-            description: "Desktop IPTV application with multi-profile support, channel favorites, watch history, and 'Easy Mode' for elderly users.",
-            image: null, // Use logo instead
-            icon: "Resources/iptv-logo2.ico",
-            platform: "Windows",
-            downloadFile: "https://github.com/Roialfassi/IPTV-Saba/releases/download/v1.0.0/IPTV-Saba.exe",
-            releaseUrl: "https://github.com/Roialfassi/IPTV-Saba/releases/tag/v1.0.0",
-            githubUrl: "https://github.com/Roialfassi/IPTV-Saba",
-            liveUrl: null,
-            tags: ["Python", "PyQt", "VLC", "Multi-Profile"],
-            featured: true
-        },
-        // ===== AI, NLP & AGENTS =====
         {
             id: "dimmer",
             type: "project",
@@ -174,6 +144,7 @@ const portfolioData = {
             tags: ["Python", "LLMs & Multimodal", "Pydantic", "PyQt5", "SQLite"],
             featured: true
         },
+        // ===== ROW 2: HEBREW NLP & CROSS-PLATFORM STREAMING APPS =====
         {
             id: "nlp-il-index",
             type: "project",
@@ -190,23 +161,40 @@ const portfolioData = {
             tags: ["Vue 3", "NLP", "Hebrew AI", "Fuse.js", "CI Validation"],
             featured: true
         },
-        // ===== SYSTEMS & LOCAL-FIRST DESKTOP =====
         {
-            id: "smart-gallery",
-            type: "project",
+            id: "iptv-phone",
+            type: "app",
             category: "apps",
-            title: "Smart Gallery Timeline",
-            description: "Local-first photo timeline that discovers trips, places, and years across existing folders. Search in natural language, browse interactive trip views, and generate slideshows or videos over a local SQLite catalog — 100% offline.",
-            image: null,
-            icon: null,
-            glyph: "gallery",
-            platform: "Desktop App",
-            downloadFile: null,
-            githubUrl: "https://github.com/Roialfassi/Smart-Gallery-Timeline",
+            title: "Alfassi Phone TV",
+            description: "IPTV streaming app for Android built with Kotlin and Jetpack Compose. M3U playlist support, Chromecast integration, favorites, history, and offline downloads.",
+            image: null, // Use logo instead
+            icon: "Resources/app_logo.jpg",
+            previewImage: "assets/images/iptv_phone_app.png",
+            previewNote: "Currently in Google Play Closed Beta — preview the mobile streaming & Chromecast interface above, open Google Play if you're an invited tester, or request beta access.",
+            platform: "Android",
+            downloadFile: "https://play.google.com/apps/internaltest/4701693477024329318",
+            githubUrl: null,
             liveUrl: null,
-            tags: ["JavaScript", "Node.js", "Electron", "SQLite", "Local-First"],
+            tags: ["Kotlin", "Jetpack Compose", "ExoPlayer", "Chromecast"],
             featured: true
         },
+        {
+            id: "iptv-desktop",
+            type: "app",
+            category: "apps",
+            title: "IPTV Saba",
+            description: "Desktop IPTV application with multi-profile support, channel favorites, watch history, and 'Easy Mode' for elderly users.",
+            image: null, // Use logo instead
+            icon: "Resources/iptv-logo2.ico",
+            platform: "Windows",
+            downloadFile: "https://github.com/Roialfassi/IPTV-Saba/releases/download/v1.0.0/IPTV-Saba.exe",
+            releaseUrl: "https://github.com/Roialfassi/IPTV-Saba/releases/tag/v1.0.0",
+            githubUrl: "https://github.com/Roialfassi/IPTV-Saba",
+            liveUrl: null,
+            tags: ["Python", "PyQt", "VLC", "Multi-Profile"],
+            featured: true
+        },
+        // ===== ROW 3: HARDWARE / BLE, LOCAL-FIRST & EDTECH =====
         {
             id: "pulseguard",
             type: "project",
@@ -221,6 +209,22 @@ const portfolioData = {
             githubUrl: "https://github.com/Roialfassi/Pulseguard",
             liveUrl: null,
             tags: ["C# / .NET", "Bluetooth LE", "Health Tech", "Accessibility"],
+            featured: true
+        },
+        {
+            id: "smart-gallery",
+            type: "project",
+            category: "apps",
+            title: "Smart Gallery Timeline",
+            description: "Local-first photo timeline that discovers trips, places, and years across existing folders. Search in natural language, browse interactive trip views, and generate slideshows or videos over a local SQLite catalog — 100% offline.",
+            image: null,
+            icon: null,
+            glyph: "gallery",
+            platform: "Desktop App",
+            downloadFile: null,
+            githubUrl: "https://github.com/Roialfassi/Smart-Gallery-Timeline",
+            liveUrl: null,
+            tags: ["JavaScript", "Node.js", "Electron", "SQLite", "Local-First"],
             featured: true
         },
         {
@@ -376,6 +380,67 @@ const portfolioData = {
             url: "https://netscix2025.iiti.ac.in/wp-content/uploads/2023/11/Abstract-BooK.pdf",
             linkLabel: "Proceedings",
             tags: ["LLM Detection", "LPA", "NLP", "Network Science"]
+        }
+    ],
+
+    // ==========================================
+    // WAYS TO COLLABORATE (Contact Section)
+    // ==========================================
+    collaborations: [
+        {
+            number: "01",
+            icon: "mic",
+            title: "Lectures & Team Workshops",
+            badge: "Hebrew & English",
+            description: "Keynotes, company tech talks, academic guest lectures, and hands-on sessions on production GenAI, MCP & tool-calling, RAG architecture, and verification-first agentic coding.",
+            topics: ["Agentic Coding & Harnesses", "Production RAG & MCP", "Human–AI Interaction"],
+            venues: "Past speaking & teaching: ACM IUI 2025 (Cagliari) · NetSci-X 2025 · University of Haifa · Atid College",
+            sampleTalks: [
+                {
+                    title: "From Chatbot to Production Agent: MCP, Tool-Calling & Hybrid RAG at Scale",
+                    format: "Keynote / R&D Deep-Dive"
+                },
+                {
+                    title: "Verification-First Agentic Coding: Guarding Tests, Holdout Evals & Token Budgets",
+                    format: "Hands-On Team Workshop"
+                },
+                {
+                    title: "Human vs. AI Writing: What Stylometry (LPA) Detects & How Communities React",
+                    format: "Research & Product Talk"
+                }
+            ],
+            ctaLabel: "Invite to speak",
+            subject: "Speaking / Workshop Inquiry"
+        },
+        {
+            number: "02",
+            icon: "compass",
+            title: "1:1 AI & Data Advisory",
+            badge: "Limited Availability · HE / EN",
+            description: "Occasional architecture reviews and 1:1 consultations for founders and engineering teams — untangling RAG reliability, LLM evals & cost telemetry, local/on-prem LLMs, or ETL & data warehouse design.",
+            topics: ["Architecture Review", "RAG & Eval Audits", "Data & ML Strategy"],
+            ctaLabel: "Ask about advising",
+            subject: "1:1 AI / Data Consultation Inquiry"
+        },
+        {
+            number: "03",
+            icon: "build",
+            title: "Select Custom Builds & MVPs",
+            badge: "Select Projects · HE / EN",
+            description: "Well-scoped end-to-end builds when the problem is a strong fit — custom AI assistants, private LLM tools, analytics dashboards, interactive web tools, or desktop, Android & BLE applications.",
+            topics: ["AI Assistants & Tools", "Dashboards & Data Apps", "Web · Desktop · Android"],
+            ctaLabel: "Discuss a project",
+            subject: "Custom Build / Project Inquiry"
+        },
+        {
+            number: "04",
+            icon: "network",
+            title: "Career, Research & Collaborations",
+            badge: "Always Open",
+            description: "Glad to connect with engineering leaders, founders, and researchers regarding senior AI & data leadership opportunities, applied NLP/HCI research collaborations, or interesting problems.",
+            topics: ["AI & Data Leadership", "Research Collaborations", "Tech Ecosystem"],
+            ctaLabel: "Start a conversation",
+            subject: "Connecting via Portfolio"
         }
     ],
 

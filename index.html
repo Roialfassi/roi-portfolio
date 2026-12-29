@@ -154,7 +154,7 @@
             <div class="section-header">
                 <span class="section-tag">Expertise</span>
                 <h2 class="section-title">What I Do</h2>
-                <p class="section-description">Owning AI and data systems end-to-end — from agent harnesses, tool-calling, and RAG to billion-row pipelines and shipped apps.</p>
+                <p class="section-description">Owning AI and data systems end-to-end — from agent harnesses, tool-calling, and RAG to billion-row pipelines, shipped apps, and technical education.</p>
             </div>
             <div class="services-grid" id="services-grid">
                 <!-- Services will be populated by JavaScript -->
@@ -229,28 +229,43 @@
     <section class="section contact" id="contact">
         <div class="container">
             <div class="section-header">
-                <span class="section-tag">Contact</span>
+                <span class="section-tag">Collaborate</span>
                 <h2 class="section-title">Get In Touch</h2>
-                <p class="section-description">Interested in working together? Let's connect.</p>
+                <p class="section-description">Lectures &amp; team workshops (in Hebrew or English), occasional 1:1 advising, select custom builds, or senior AI opportunities &amp; research collaborations.</p>
             </div>
             <div class="contact-content">
+                <div class="collaborations-grid" id="collaborations-grid">
+                    <!-- Ways to collaborate populated by JavaScript -->
+                </div>
                 <div class="contact-info">
-                    <div class="contact-card">
-                        <div class="contact-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
-                                </path>
-                                <polyline points="22,6 12,13 2,6"></polyline>
+                    <div class="contact-card contact-card-email">
+                        <a href="mailto:roialfassi@gmail.com" class="contact-card-main" id="contact-email">
+                            <div class="contact-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                    </path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Email</h4>
+                                <span class="contact-value">roialfassi@gmail.com</span>
+                            </div>
+                        </a>
+                        <button type="button" class="copy-email-btn" id="copy-email-btn" aria-label="Copy email address" title="Copy email address">
+                            <svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                             </svg>
-                        </div>
-                        <div class="contact-details">
-                            <h4>Email</h4>
-                            <a href="mailto:roialfassi@gmail.com" id="contact-email">roialfassi@gmail.com</a>
-                        </div>
+                            <svg class="check-icon" xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span class="copy-label" aria-live="polite">Copy</span>
+                        </button>
                     </div>
-                    <div class="contact-card">
+                    <a href="https://www.linkedin.com/in/roi-alfassi/" target="_blank" rel="noopener noreferrer" class="contact-card contact-card-link">
                         <div class="contact-icon">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -264,11 +279,16 @@
                         </div>
                         <div class="contact-details">
                             <h4>LinkedIn</h4>
-                            <a href="https://www.linkedin.com/in/roi-alfassi/" target="_blank"
-                                rel="noopener noreferrer">linkedin.com/in/roi-alfassi</a>
+                            <span class="contact-value">linkedin.com/in/roi-alfassi</span>
                         </div>
-                    </div>
-                    <div class="contact-card">
+                        <span class="contact-card-arrow" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M7 17L17 7"></path>
+                                <path d="M7 7h10v10"></path>
+                            </svg>
+                        </span>
+                    </a>
+                    <a href="https://github.com/Roialfassi" target="_blank" rel="noopener noreferrer" class="contact-card contact-card-link">
                         <div class="contact-icon">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -280,10 +300,15 @@
                         </div>
                         <div class="contact-details">
                             <h4>GitHub</h4>
-                            <a href="https://github.com/Roialfassi" target="_blank"
-                                rel="noopener noreferrer">github.com/Roialfassi</a>
+                            <span class="contact-value">github.com/Roialfassi</span>
                         </div>
-                    </div>
+                        <span class="contact-card-arrow" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M7 17L17 7"></path>
+                                <path d="M7 7h10v10"></path>
+                            </svg>
+                        </span>
+                    </a>
                 </div>
             </div>
         </div>
@@ -297,6 +322,39 @@
             </div>
         </div>
     </footer>
+
+    <!-- App UI Preview Modal -->
+    <div class="preview-modal" id="preview-modal" role="dialog" aria-modal="true" aria-labelledby="preview-modal-title" hidden>
+        <div class="preview-modal-backdrop" data-close-modal></div>
+        <div class="preview-modal-dialog">
+            <div class="preview-modal-header">
+                <div class="preview-modal-heading">
+                    <span class="preview-modal-badge" id="preview-modal-platform"></span>
+                    <h3 class="preview-modal-title" id="preview-modal-title"></h3>
+                </div>
+                <button type="button" class="preview-modal-close" id="preview-modal-close" aria-label="Close preview">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="preview-modal-media">
+                <img id="preview-modal-img" src="" alt="" />
+            </div>
+            <div class="preview-modal-footer">
+                <p class="preview-modal-note" id="preview-modal-note"></p>
+                <div class="preview-modal-actions">
+                    <a id="preview-modal-play" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-download">
+                        <span>Google Play (Testers)</span>
+                    </a>
+                    <a id="preview-modal-request" href="#" class="btn btn-github">
+                        <span>Request Beta Access</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Scripts -->
     <script src="data.js"></script>
